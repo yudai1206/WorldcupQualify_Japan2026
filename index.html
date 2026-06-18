@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Road to 2026: SAMURAI BLUE Qualification Story Map</title>
+    <meta
+      name="description"
+      content="MapLibre GL JSとOpenFreeMapで作る日本代表の2026年W杯出場への軌跡 3Dストーリーテリングマップ"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div id="map" aria-label="3D story map"></div>
+    <div id="preload-map" aria-hidden="true"></div>
+
+    <aside class="story-panel" aria-live="polite">
+      <div class="story-panel__content">
+        <div class="story-panel__meta" aria-label="現在のシーン">
+          <span id="scene-counter">Scene 01 / 29</span>
+          <span id="scene-type">OPENING</span>
+        </div>
+        <p id="scene-badge" class="scene-badge" hidden>Road to 2026</p>
+        <h1 id="scene-title">SAMURAI BLUE</h1>
+        <p id="scene-subtitle" class="story-panel__subtitle">
+          日本代表の2026年W杯出場への軌跡
+        </p>
+        <div id="scene-details" class="scene-details"></div>
+        <p id="scene-description" class="story-panel__description">
+          地図を読み込んでいます。
+        </p>
+      </div>
+
+      <div class="story-panel__footer">
+        <div class="controls" aria-label="シーン操作">
+          <button id="prev-button" type="button">前へ</button>
+          <button id="play-button" type="button" aria-pressed="false">
+            再生
+          </button>
+          <button id="next-button" type="button">次へ</button>
+        </div>
+
+        <div class="story-progress" aria-label="ストーリー進行状況">
+          <div class="story-progress__label">
+            <span>Progress</span>
+            <span id="scene-progress-value">0%</span>
+          </div>
+          <div class="story-progress__track" aria-hidden="true">
+            <span id="scene-progress-bar"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <noscript>
+      <p class="noscript-message">
+        このマップを表示するにはJavaScriptを有効にしてください。
+      </p>
+    </noscript>
+
+    <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+    <script src="./data/scenes.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
